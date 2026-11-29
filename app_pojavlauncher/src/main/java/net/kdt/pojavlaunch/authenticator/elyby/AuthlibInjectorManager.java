@@ -35,7 +35,7 @@ public final class AuthlibInjectorManager {
         File digestFile = new File(Tools.DIR_DATA, "authlib-injector.sha256");
         if (!jar.isFile() || !digestFile.isFile()) return false;
         try {
-            String expected = readText(digestFile, 128).trim();
+            String expected = readText(new FileInputStream(digestFile), 128).trim();
             return expected.matches("[0-9a-f]{64}") && expected.equals(sha256(jar));
         } catch (IOException error) {
             return false;
