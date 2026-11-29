@@ -26,6 +26,8 @@ public class MinecraftAccount {
     public String username = "Steve";
     public String selectedVersion = "1.7.10";
     public boolean isMicrosoft = false;
+    /** True when this token was issued by Ely.by, not Microsoft. */
+    public boolean isElyBy = false;
     public String msaRefreshToken = "0";
     public String xuid;
     public long expiresAt;
@@ -46,7 +48,7 @@ public class MinecraftAccount {
     }
 
     public boolean isLocal(){
-        return accessToken.equals("0") && !username.startsWith("Demo.");
+        return "0".equals(accessToken) && !username.startsWith("Demo.");
     }
 
     public boolean isDemo(){

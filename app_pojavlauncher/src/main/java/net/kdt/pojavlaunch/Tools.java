@@ -56,6 +56,7 @@ import androidx.fragment.app.FragmentActivity;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import net.kdt.pojavlaunch.authenticator.elyby.AuthlibInjectorManager;
 import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
 import net.kdt.pojavlaunch.lifecycle.ContextExecutorTask;
 import net.kdt.pojavlaunch.lifecycle.LifecycleAwareAlertDialog;
@@ -491,6 +492,17 @@ public final class Tools {
         javaArgList.add("-Djava.library.path="+javaLibraryPath);
 
         javaArgList.addAll(Arrays.asList(getMinecraftJVMArgs(versionId, gamedir)));
+
+        // Ely.by sessions are routed through the official authlib-injector agent.
+        // Never start with an Ely.by token if the verified agent is missing.
+        if (minecraftAccount != null && minecraftAccount.isElyBy) {
+            File authlibInjector = AuthlibInjectorManager.getInstalledFile();
+            if (!AuthlibInjectorManager.isInstalledAndVerified()) {
+                throw new IOException("Ely.by session support is missing or has failed its checksum. Sign in to Ely.by again before launching.");
+            }
+            javaArgList.add("-javaagent:" + authlibInjector.getAbsolutePath() + "=ely.by");
+        }
+
         javaArgList.add("-cp"); javaArgList.add(launchClasspath);
 
         // Some modloaders (babric) don't fully respect java.libary.path and only use the native lib dir

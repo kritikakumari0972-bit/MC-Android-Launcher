@@ -107,6 +107,7 @@ public class AccountManagerFragment extends Fragment {
 
     private int getAccountType(MinecraftAccount account) {
         if (account.isMicrosoft) return R.string.novacraft_account_type_microsoft;
+        if (account.isElyBy) return R.string.novacraft_account_type_elyby;
         if (account.isLocal()) return R.string.novacraft_account_type_offline;
         return R.string.novacraft_account_type_other;
     }

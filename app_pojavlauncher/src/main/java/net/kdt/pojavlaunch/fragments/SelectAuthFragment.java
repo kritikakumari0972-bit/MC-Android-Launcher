@@ -1,10 +1,7 @@
 package net.kdt.pojavlaunch.fragments;
 
-import static net.kdt.pojavlaunch.Tools.hasNoOnlineProfileDialog;
-
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,16 +13,23 @@ import net.kdt.pojavlaunch.Tools;
 public class SelectAuthFragment extends Fragment {
     public static final String TAG = "AUTH_SELECT_FRAGMENT";
 
-    public SelectAuthFragment(){
+    public SelectAuthFragment() {
         super(R.layout.fragment_select_auth_method);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mMicrosoftButton = view.findViewById(R.id.button_microsoft_authentication);
-        Button mLocalButton = view.findViewById(R.id.button_local_authentication);
-
-        mMicrosoftButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), MicrosoftLoginFragment.class, MicrosoftLoginFragment.TAG, null));
-        mLocalButton.setOnClickListener(v -> hasNoOnlineProfileDialog(requireActivity(), () -> Tools.swapFragment(requireActivity(), LocalLoginFragment.class, LocalLoginFragment.TAG, null)));
+        view.findViewById(R.id.button_microsoft_authentication).setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), MicrosoftLoginFragment.class,
+                        MicrosoftLoginFragment.TAG, null));
+        view.findViewById(R.id.button_elyby_authentication).setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), ElyByLoginFragment.class,
+                        ElyByLoginFragment.TAG, null));
+        // Offline accounts are valid for single-player/LAN and servers that allow offline-mode.
+        view.findViewById(R.id.button_local_authentication).setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), LocalLoginFragment.class,
+                        LocalLoginFragment.TAG, null));
+        view.findViewById(R.id.auth_back_button).setOnClickListener(v ->
+                Tools.backToMainMenu(requireActivity()));
     }
 }

@@ -743,7 +743,7 @@
     <string name="novacraft_account_remove_message">Remove %1$s from this device? This deletes only its saved launcher profile. It does not delete the external Microsoft account.</string>
     <string name="novacraft_account_removed">Saved profile removed.</string>
     <string name="novacraft_account_remove_failed">Could not remove this saved profile.</string>
-    <string name="novacraft_accounts_auth_note">Sign-in methods currently wired into this build: Microsoft and local/offline profiles. Ely.by authentication is not implemented in this build yet. No passwords or session tokens are displayed on this screen.</string>
+    <string name="novacraft_accounts_auth_note">This build supports Microsoft, Ely.by, and offline/local profiles. Passwords are not stored in this launcher; online session tokens are kept in private app storage.</string>
 
 
     <!-- NovaCraft Phase 9: Mods and modpacks -->
@@ -957,5 +957,46 @@
     <string name="novacraft_skin_rotate_hint">Drag the avatar left or right to rotate the preview.</string>
     <string name="novacraft_skin_texture_label">SKIN TEXTURE</string>
     <string name="novacraft_skin_export_failed">Could not export skin: %1$s</string>
+
+
+    <!-- NovaCraft clean launcher rebuild: honest account flows -->
+    <string name="novacraft_account_type_elyby">Ely.by account</string>
+    <string name="novacraft_local_invalid">Use 3–16 letters, numbers, or underscores.</string>
+    <string name="novacraft_account_name_taken">That name already belongs to a different account type.</string>
+    <string name="novacraft_local_created">Offline account created and selected.</string>
+    <string name="novacraft_local_create_failed">Could not create offline account: %1$s</string>
+    <string name="novacraft_account_button">Accounts</string>
+    <string name="novacraft_mods_button">Mods manager</string>
+    <string name="novacraft_auth_title">ADD A GAME ACCOUNT</string>
+    <string name="novacraft_auth_subtitle">Choose how this launcher should identify you in Minecraft.</string>
+    <string name="novacraft_auth_microsoft">MICROSOFT ACCOUNT</string>
+    <string name="novacraft_auth_elyby">ELY.BY ACCOUNT</string>
+    <string name="novacraft_auth_offline">OFFLINE / LOCAL PROFILE</string>
+    <string name="novacraft_auth_note">Offline profiles do not authenticate with Microsoft or Ely.by. They work only in single-player and on servers that allow offline-mode accounts.</string>
+    <string name="novacraft_local_title">CREATE OFFLINE PROFILE</string>
+    <string name="novacraft_local_subtitle">Choose a Minecraft player name. This does not create a paid or online account.</string>
+    <string name="novacraft_local_username">PLAYER NAME</string>
+    <string name="novacraft_local_create">CREATE PROFILE</string>
+    <string name="novacraft_back">BACK</string>
+    <string name="novacraft_elyby_title">SIGN IN WITH ELY.BY</string>
+    <string name="novacraft_elyby_subtitle">Your password is sent only to Ely.by over HTTPS and is not saved by NovaCraft.</string>
+    <string name="novacraft_elyby_username">ELY.BY EMAIL OR USERNAME</string>
+    <string name="novacraft_elyby_password">PASSWORD</string>
+    <string name="novacraft_elyby_two_factor">TWO-FACTOR CODE (OPTIONAL)</string>
+    <string name="novacraft_elyby_sign_in">SIGN IN WITH ELY.BY</string>
+    <string name="novacraft_elyby_username_required">Enter your Ely.by email or username.</string>
+    <string name="novacraft_elyby_password_required">Enter your Ely.by password.</string>
+    <string name="novacraft_elyby_signing_in">Authenticating with Ely.by and verifying the session support...</string>
+    <string name="novacraft_elyby_signed_in">Ely.by account added and selected.</string>
+    <string name="novacraft_elyby_failed">Ely.by sign-in failed: %1$s</string>
+    <string name="novacraft_home_brand">NOVA CRAFT</string>
+    <string name="novacraft_home_tagline">JAVA EDITION • ANDROID LAUNCHER</string>
+    <string name="novacraft_home_badge">YOUR MINECRAFT WORKSPACE</string>
+    <string name="novacraft_home_hero_title">One launcher. Your worlds.</string>
+    <string name="novacraft_home_hero_body">Pick an installation, manage its content, then launch. Tools appear here only when they connect to real launcher actions.</string>
+    <string name="novacraft_home_tools">LAUNCHER TOOLS</string>
+    <string name="novacraft_home_manage">GAME DATA &amp; MANAGEMENT</string>
+    <string name="novacraft_home_install">INSTALLATIONS</string>
+    <string name="novacraft_home_footer">NovaCraft is an independent project. Minecraft Java Edition and account services require their respective supported runtimes and permissions.</string>
 
 </resources>

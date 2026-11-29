@@ -124,6 +124,24 @@ Official source: [Minecraft News and Articles](https://www.minecraft.net/en-us/a
 - Session history based on information the launcher can actually measure.
 - Optional, privacy-conscious compatibility reports.
 
+
+## NovaCraft clean rebuild
+
+The `novacraft-rebuild` branch is the active UI/account rebuild. It replaces the home screen, top bar, and account selection pages with an original NovaCraft layout while retaining the inherited Android Java launcher engine for native game rendering, runtimes, and input.
+
+### Account types
+
+- **Microsoft:** uses the inherited Microsoft sign-in flow.
+- **Ely.by:** authenticates against Ely.by's HTTPS Minecraft authentication endpoint, accepts an optional 2FA code, downloads the official authlib-injector release, verifies its published SHA-256 digest, and adds the `-javaagent:...=ely.by` JVM argument for Ely.by sessions.
+- **Offline/local:** creates a local player profile with a deterministic offline UUID. It does not create an online account or bypass authentication; it is only suitable for single-player and servers that allow offline-mode users.
+
+Ely.by passwords are not saved by NovaCraft. The resulting session token is stored in the app's private account storage. Ely.by session renewal and account-skin management still require dedicated follow-up verification and are not claimed as complete here.
+
+### Verification status
+
+A successful Android build proves compilation only. It does not prove renderer compatibility, game launch success, login against every account configuration, or operation on every Android device. Test the APK on a physical device and inspect the launcher/game logs before treating this branch as a production release.
+
+
 ## Building NovaCraft
 
 ### Build with GitHub Actions (recommended for phone-only development)
