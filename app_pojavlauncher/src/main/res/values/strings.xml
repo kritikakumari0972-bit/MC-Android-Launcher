@@ -989,6 +989,7 @@
     <string name="novacraft_elyby_signing_in">Authenticating with Ely.by and verifying the session support...</string>
     <string name="novacraft_elyby_signed_in">Ely.by account added and selected.</string>
     <string name="novacraft_elyby_failed">Ely.by sign-in failed: %1$s</string>
+    <string name="novacraft_elyby_refresh_failed">Could not renew the saved Ely.by session. Sign in again. %1$s</string>
     <string name="novacraft_home_brand">NOVA CRAFT</string>
     <string name="novacraft_home_tagline">JAVA EDITION • ANDROID LAUNCHER</string>
     <string name="novacraft_home_badge">YOUR MINECRAFT WORKSPACE</string>

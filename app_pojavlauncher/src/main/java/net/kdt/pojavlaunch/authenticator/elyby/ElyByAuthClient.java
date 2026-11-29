@@ -52,6 +52,43 @@ public final class ElyByAuthClient {
         return new LoginResult(selectedName, selectedId, accessToken, returnedClientToken);
     }
 
+
+    /**
+     * Refreshes a saved Ely.by session without asking for or storing the password.
+     * Ely.by's /auth/refresh endpoint accepts the current accessToken and clientToken.
+     */
+    public static LoginResult refresh(String accessToken, String clientToken) throws IOException {
+        if (accessToken == null || accessToken.isEmpty() || "0".equals(accessToken)) {
+            throw new IOException("The saved Ely.by session token is missing. Sign in again.");
+        }
+        if (clientToken == null || clientToken.isEmpty() || "0".equals(clientToken)) {
+            throw new IOException("The saved Ely.by client token is missing. Sign in again.");
+        }
+
+        JSONObject request = new JSONObject();
+        try {
+            request.put("accessToken", accessToken);
+            request.put("clientToken", clientToken);
+            request.put("requestUser", true);
+        } catch (org.json.JSONException error) {
+            throw new IOException("Could not prepare the Ely.by session refresh.", error);
+        }
+
+        JSONObject response = post("https://authserver.ely.by/auth/refresh", request);
+        JSONObject profile = response.optJSONObject("selectedProfile");
+        if (profile == null) throw new IOException("Ely.by did not return a profile during session refresh.");
+
+        String renewedToken = response.optString("accessToken", "");
+        String selectedName = profile.optString("name", "");
+        String selectedId = profile.optString("id", "");
+        if (renewedToken.isEmpty() || selectedName.isEmpty() || selectedId.isEmpty()) {
+            throw new IOException("Ely.by returned an incomplete refreshed session.");
+        }
+
+        return new LoginResult(selectedName, selectedId, renewedToken,
+                response.optString("clientToken", clientToken));
+    }
+
     private static JSONObject post(String endpoint, JSONObject body) throws IOException {
         HttpsURLConnection connection = null;
         try {
