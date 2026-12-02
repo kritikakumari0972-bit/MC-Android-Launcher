@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 public class PojavProfile {
 	private static final String PROFILE_PREF = "pojav_profile";
@@ -38,25 +37,33 @@ public class PojavProfile {
     }
 
 	public static List<MinecraftAccount> getAllProfiles(){
-		List<MinecraftAccount> mcAccountList = new ArrayList<>();;
-		for (String accountName : getAllProfilesList()){
-			if (MinecraftAccount.load(accountName) != null) {
-				mcAccountList.add(MinecraftAccount.load(accountName));
-			}
-		}
-		return mcAccountList;
-	}
+        List<MinecraftAccount> mcAccountList = new ArrayList<>();
+        for (String accountName : getAllProfilesList()){
+            MinecraftAccount account = MinecraftAccount.load(accountName);
+            if (account != null) mcAccountList.add(account);
+        }
+        return mcAccountList;
+    }
 
-	public static List<String> getAllProfilesList(){
-		List<String> accountList = new ArrayList<>();
-		File accountFolder = new File(Tools.DIR_ACCOUNT_NEW);
-		if(accountFolder.exists() && accountFolder.list() != null){
-			for (String fileName : Objects.requireNonNull(accountFolder.list())) {
-				accountList.add(fileName.substring(0, fileName.length() - 5));
-			}
-		}
-		return accountList;
-	}
+    /**
+     * Lists only account JSON files. Temporary files, folders and unrelated files
+     * must not appear as selectable Minecraft accounts.
+     */
+    public static List<String> getAllProfilesList(){
+        List<String> accountList = new ArrayList<>();
+        File accountFolder = new File(Tools.DIR_ACCOUNT_NEW);
+        File[] accountFiles = accountFolder.listFiles(
+                file -> file.isFile() && file.getName().endsWith(".json")
+                        && file.getName().length() > ".json".length());
+        if (accountFiles != null) {
+            for (File accountFile : accountFiles) {
+                String fileName = accountFile.getName();
+                accountList.add(fileName.substring(0, fileName.length() - ".json".length()));
+            }
+        }
+        Collections.sort(accountList, String.CASE_INSENSITIVE_ORDER);
+        return accountList;
+    }
 	
 	public static void setCurrentProfile(@NonNull Context ctx, @Nullable  Object obj) {
 		SharedPreferences.Editor pref = getPrefs(ctx).edit();

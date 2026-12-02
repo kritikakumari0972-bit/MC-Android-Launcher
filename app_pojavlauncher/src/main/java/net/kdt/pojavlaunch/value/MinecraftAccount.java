@@ -47,12 +47,17 @@ public class MinecraftAccount {
         }
     }
 
+    /**
+     * Offline profiles are only accounts that were explicitly created locally.
+     * A missing/invalid online token must never silently turn a Microsoft or
+     * Ely.by account into an offline identity.
+     */
     public boolean isLocal(){
-        return "0".equals(accessToken) && !username.startsWith("Demo.");
+        return !isMicrosoft && !isElyBy && !isDemo() && "0".equals(accessToken);
     }
 
     public boolean isDemo(){
-        return username.startsWith("Demo.");
+        return username != null && username.startsWith("Demo.");
     }
     
     public void updateSkinFace() {

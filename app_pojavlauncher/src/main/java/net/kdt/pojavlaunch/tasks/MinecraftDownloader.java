@@ -61,7 +61,6 @@ public class MinecraftDownloader {
 
     private static final ThreadLocal<byte[]> sThreadLocalDownloadBuffer = new ThreadLocal<>();
 
-    private boolean isLocalProfile = false;
     private boolean isOnline;
 
     /**
@@ -74,19 +73,25 @@ public class MinecraftDownloader {
     public void start(@Nullable Activity activity, @Nullable JMinecraftVersionList.Version version,
                       @NonNull String realVersion,
                       @NonNull AsyncMinecraftDownloader.DoneListener listener) {
+        final Context applicationContext = activity == null ? null : activity.getApplicationContext();
         if(activity != null){
-            isLocalProfile = Tools.isLocalProfile(activity);
             isOnline = Tools.isOnline(activity);
             Tools.switchDemo(Tools.isDemoProfile(activity));
-
         } else {
-            isLocalProfile = true;
+            isOnline = false;
             Tools.switchDemo(true);
         }
 
         sExecutorService.execute(() -> {
             try {
-                if(isLocalProfile || !isOnline) {
+                // Refresh Ely.by credentials here, on the same background task that
+                // prepares the game. Refreshing on spinner selection could race a
+                // quick Play tap and launch Minecraft with the previous token.
+                if (isOnline && applicationContext != null) {
+                    refreshElyByAccount(applicationContext);
+                }
+
+                if(!isOnline) {
                     String versionMessage = realVersion; // Use provided version unless we find its a modded instance
 
                     // See if provided version is a modded version and if that version depends on another jar, check for presence of both jar's .json.
@@ -197,6 +202,37 @@ public class MinecraftDownloader {
 
     private File createGameJarPath(String versionId) {
         return new File(Tools.DIR_HOME_VERSION, versionId + File.separator + versionId + ".jar");
+    }
+
+    private void refreshElyByAccount(Context context) throws IOException {
+        net.kdt.pojavlaunch.value.MinecraftAccount account =
+                net.kdt.pojavlaunch.PojavProfile.getCurrentProfileContent(context, null);
+        if (account == null || !account.isElyBy) return;
+
+        // Login normally installs the agent. Repair the cached agent if it was
+        // removed or changed before a later game launch.
+        if (!net.kdt.pojavlaunch.authenticator.elyby.AuthlibInjectorManager.isInstalledAndVerified()) {
+            net.kdt.pojavlaunch.authenticator.elyby.AuthlibInjectorManager.ensureInstalled();
+        }
+
+        String previousAccessToken = account.accessToken;
+        String previousClientToken = account.clientToken;
+        String previousProfileId = account.profileId;
+        net.kdt.pojavlaunch.authenticator.elyby.ElyByAuthClient.LoginResult refreshed =
+                net.kdt.pojavlaunch.authenticator.elyby.ElyByAuthClient.refresh(
+                        previousAccessToken, previousClientToken);
+
+        account.accessToken = refreshed.accessToken;
+        account.clientToken = refreshed.clientToken;
+        account.profileId = refreshed.profileId;
+        try {
+            account.save();
+        } catch (IOException saveError) {
+            account.accessToken = previousAccessToken;
+            account.clientToken = previousClientToken;
+            account.profileId = previousProfileId;
+            throw saveError;
+        }
     }
 
     /**

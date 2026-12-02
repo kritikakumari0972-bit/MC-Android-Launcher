@@ -63,9 +63,6 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
 
     private final List<String> mAccountList = new ArrayList<>(2);
     private MinecraftAccount mSelectecAccount = null;
-    private final java.util.Set<String> mRefreshingElyByAccounts =
-            java.util.Collections.synchronizedSet(new java.util.HashSet<>());
-
     /* Display the head of the current profile, here just to allow bitmap recycling */
     private BitmapDrawable mHeadDrawable;
 
@@ -201,7 +198,7 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         reloadAccounts(true, 0);
     }
 
-    /** Select a saved account and let the existing login flow refresh it when needed. */
+    /** Select a saved account; token refresh is performed by the background launch task. */
     public boolean selectAccount(String username){
         int position = mAccountList.indexOf(username);
         if(position <= 0) return false;
@@ -305,12 +302,7 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
             mAccountList.clear();
 
             mAccountList.add(getContext().getString(R.string.main_add_account));
-            File accountFolder = new File(Tools.DIR_ACCOUNT_NEW);
-            if(accountFolder.exists()){
-                for (String fileName : accountFolder.list()) {
-                    mAccountList.add(fileName.substring(0, fileName.length() - 5));
-                }
-            }
+            mAccountList.addAll(PojavProfile.getAllProfilesList());
         }
 
         String[] accountArray = mAccountList.toArray(new String[0]);
@@ -345,55 +337,6 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
             return;
         }
 
-        if(minecraftAccount.isElyBy){
-            refreshElyByAccount(minecraftAccount);
-        }
-    }
-
-    private void refreshElyByAccount(MinecraftAccount account){
-        if(account == null || account.username == null || !mRefreshingElyByAccounts.add(account.username)) return;
-
-        new Thread(() -> {
-            String previousAccessToken = account.accessToken;
-            String previousClientToken = account.clientToken;
-            String previousProfileId = account.profileId;
-            try{
-                net.kdt.pojavlaunch.authenticator.elyby.ElyByAuthClient.LoginResult refreshed =
-                        net.kdt.pojavlaunch.authenticator.elyby.ElyByAuthClient.refresh(
-                                previousAccessToken, previousClientToken);
-
-                account.accessToken = refreshed.accessToken;
-                account.clientToken = refreshed.clientToken;
-                account.profileId = refreshed.profileId;
-                try{
-                    account.save();
-                }catch(IOException saveError){
-                    account.accessToken = previousAccessToken;
-                    account.clientToken = previousClientToken;
-                    account.profileId = previousProfileId;
-                    throw saveError;
-                }
-
-                Tools.runOnUiThread(() -> {
-                    if(getContext() != null && mSelectecAccount == account){
-                        mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
-                        invalidate();
-                    }
-                });
-            }catch(Exception error){
-                String details = error.getMessage() == null ? error.toString() : error.getMessage();
-                Tools.runOnUiThread(() -> {
-                    Context context = getContext();
-                    if(context != null && mSelectecAccount == account){
-                        Toast.makeText(context,
-                                context.getString(R.string.novacraft_elyby_refresh_failed, details),
-                                Toast.LENGTH_LONG).show();
-                    }
-                });
-            }finally{
-                mRefreshingElyByAccounts.remove(account.username);
-            }
-        }, "NovaCraft-ElyBy-Session-Refresh").start();
     }
 
     /** Pick the selected account, the one in settings if 0 is passed */
