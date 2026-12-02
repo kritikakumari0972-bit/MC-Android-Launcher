@@ -92,27 +92,11 @@ public class MinecraftDownloader {
                 }
 
                 if(!isOnline) {
-                    String versionMessage = realVersion; // Use provided version unless we find its a modded instance
-
-                    // See if provided version is a modded version and if that version depends on another jar, check for presence of both jar's .json.
-                    try {
-                        // This reads the .json associated with the provided version. If it fails, we can assume it's not installed.
-                        File providedJsonFile = new File(Tools.DIR_HOME_VERSION + "/" + realVersion + "/" + realVersion + ".json");
-                        JMinecraftVersionList.Version providedJson = Tools.GLOBAL_GSON.fromJson(Tools.read(providedJsonFile.getAbsolutePath()), JMinecraftVersionList.Version.class);
-
-                        // This checks if running modded version that depends on other jars, so we use that for the error message.
-                        File vanillaJsonFile = new File(Tools.DIR_HOME_VERSION + "/" + providedJson.inheritsFrom + "/" + providedJson.inheritsFrom + ".json");
-                        versionMessage = providedJson.inheritsFrom != null ? providedJson.inheritsFrom : versionMessage;
-
-                        // Ensure they're both not some 0 byte corrupted json
-                        if (providedJsonFile.length() == 0 || vanillaJsonFile.exists() && vanillaJsonFile.length() == 0){
-                            throw new RuntimeException("Minecraft "+versionMessage+ " is needed by " +realVersion); }
-
-                        listener.onDownloadDone();
-                    } catch (Exception e) {
-                        String tryagain = !isOnline ? "Please ensure you have an internet connection" : "Please try again on your Microsoft Account";
-                        Tools.showErrorRemote(versionMessage + " is not currently installed. "+ tryagain, e);
-                    }
+                    // Offline mode may launch only a complete cached installation.
+                    // Validate the whole inheritsFrom chain and the actual client JAR,
+                    // not just the existence of a non-empty JSON metadata file.
+                    verifyCachedVersion(realVersion);
+                    listener.onDownloadDone();
                 }else {
                 downloadGame(activity, version, realVersion);
                 listener.onDownloadDone();
@@ -233,6 +217,62 @@ public class MinecraftDownloader {
             account.profileId = previousProfileId;
             throw saveError;
         }
+    }
+
+    private void verifyCachedVersion(String versionId) throws IOException {
+        if (versionId == null || !versionId.matches("[A-Za-z0-9._-]+")
+                || ".".equals(versionId) || "..".equals(versionId)) {
+            throw new IOException("The selected Minecraft version ID is invalid.");
+        }
+
+        File versionsRoot = new File(Tools.DIR_HOME_VERSION).getCanonicalFile();
+        java.util.Set<String> visited = new java.util.HashSet<>();
+        String currentId = versionId;
+
+        for (int depth = 0; depth < 64; depth++) {
+            if (currentId == null || currentId.trim().isEmpty()
+                    || !currentId.matches("[A-Za-z0-9._-]+")
+                    || ".".equals(currentId) || "..".equals(currentId)) {
+                throw new IOException("The installed version has an invalid inheritance reference.");
+            }
+            if (!visited.add(currentId)) {
+                throw new IOException("The installed version metadata contains an inheritance loop.");
+            }
+
+            File versionDirectory = new File(versionsRoot, currentId).getCanonicalFile();
+            String rootPrefix = versionsRoot.getPath() + File.separator;
+            if (!versionDirectory.getPath().startsWith(rootPrefix)) {
+                throw new IOException("The installed version metadata points outside the versions directory.");
+            }
+
+            File metadataFile = new File(versionDirectory, currentId + ".json");
+            if (!metadataFile.isFile() || metadataFile.length() == 0) {
+                throw new IOException("Minecraft " + currentId + " is not completely installed: version metadata is missing.");
+            }
+
+            final JMinecraftVersionList.Version metadata;
+            try {
+                metadata = Tools.GLOBAL_GSON.fromJson(
+                        Tools.read(metadataFile.getAbsolutePath()), JMinecraftVersionList.Version.class);
+            } catch (RuntimeException parseError) {
+                throw new IOException("Minecraft " + currentId + " has invalid version metadata.", parseError);
+            }
+            if (metadata == null) {
+                throw new IOException("Minecraft " + currentId + " has empty version metadata.");
+            }
+
+            if (metadata.inheritsFrom == null || metadata.inheritsFrom.trim().isEmpty()) {
+                File clientJar = new File(versionDirectory, currentId + ".jar");
+                if (!clientJar.isFile() || clientJar.length() == 0) {
+                    throw new IOException("Minecraft " + currentId + " is missing its client JAR. Connect to the internet and repair or reinstall this version.");
+                }
+                return;
+            }
+
+            currentId = metadata.inheritsFrom.trim();
+        }
+
+        throw new IOException("The installed version inheritance chain is too deep to validate safely.");
     }
 
     /**
