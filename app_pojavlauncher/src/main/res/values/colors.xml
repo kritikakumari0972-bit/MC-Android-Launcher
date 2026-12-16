@@ -1,34 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Existing launcher colour resources, retained for compatibility -->
-    <color name="control_button_color">#5527D6B3</color>
-    <color name="control_button_pressed_color">#9927D6B3</color>
+    <!-- Compatibility -->
+    <color name="control_button_color">#5534E8C2</color>
+    <color name="control_button_pressed_color">#9934E8C2</color>
+    <color name="minebutton_color">#34E8C2</color>
 
-    <color name="minebutton_color">#2EE6C2</color>
-    <color name="background_app">#070B10</color>
+    <!-- Core surfaces — deep void, not generic dark grey -->
+    <color name="background_app">#05060A</color>
+    <color name="background_overlay">#0E1218</color>
+    <color name="background_status_bar">#03040A</color>
+    <color name="background_bottom_bar">#0A0E14</color>
     <color name="divider">@color/novacraft_border</color>
-    <color name="background_overlay">#121C24</color>
-    <color name="background_status_bar">#05080C</color>
-    <color name="background_bottom_bar">#0C141A</color>
 
-    <color name="primary_text">#F7FCFF</color>
-    <color name="secondary_text">#9BB0BC</color>
+    <color name="primary_text">#F5FAFF</color>
+    <color name="secondary_text">#8FA3B5</color>
 
-    <!-- NovaCraft design tokens — premium Minecraft-inspired night theme -->
-    <color name="novacraft_accent">#2EE6C2</color>
-    <color name="novacraft_accent_bright">#7CF5DE</color>
-    <color name="novacraft_accent_dark">#12A88E</color>
-    <color name="novacraft_accent_soft">#1A4F48</color>
-    <color name="novacraft_gold">#F0C14A</color>
-    <color name="novacraft_gold_soft">#3D3420</color>
-    <color name="novacraft_diamond">#4FC3F7</color>
-    <color name="novacraft_surface">#101A22</color>
-    <color name="novacraft_surface_elevated">#16242E</color>
-    <color name="novacraft_surface_pressed">#1E3538</color>
-    <color name="novacraft_border">#2A3F4A</color>
-    <color name="novacraft_border_strong">#3A5562</color>
-    <color name="novacraft_text_muted">#7E96A3</color>
-    <color name="novacraft_ripple">#552EE6C2</color>
-    <color name="novacraft_play_text">#041512</color>
-    <color name="novacraft_glow">#332EE6C2</color>
+    <!-- NovaCraft crystal-void identity -->
+    <color name="novacraft_accent">#34E8C2</color>
+    <color name="novacraft_accent_bright">#7AFFE0</color>
+    <color name="novacraft_accent_dark">#14A892</color>
+    <color name="novacraft_accent_soft">#163F3A</color>
+    <color name="novacraft_gold">#F5C84B</color>
+    <color name="novacraft_gold_soft">#3A3018</color>
+    <color name="novacraft_diamond">#5BC8F5</color>
+    <color name="novacraft_void">#1A0F2E</color>
+    <color name="novacraft_void_soft">#120A1F</color>
+    <color name="novacraft_surface">#0C1219</color>
+    <color name="novacraft_surface_elevated">#121A24</color>
+    <color name="novacraft_surface_pressed">#1A2C32</color>
+    <color name="novacraft_border">#243240</color>
+    <color name="novacraft_border_strong">#3A4F60</color>
+    <color name="novacraft_text_muted">#6E8494</color>
+    <color name="novacraft_ripple">#5534E8C2</color>
+    <color name="novacraft_play_text">#031410</color>
+    <color name="novacraft_glow">#4034E8C2</color>
 </resources>
