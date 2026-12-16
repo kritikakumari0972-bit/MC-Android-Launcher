@@ -4,24 +4,31 @@
     <color name="control_button_color">#5527D6B3</color>
     <color name="control_button_pressed_color">#9927D6B3</color>
 
-    <color name="minebutton_color">#27D6B3</color>
-    <color name="background_app">#0A1117</color>
+    <color name="minebutton_color">#2EE6C2</color>
+    <color name="background_app">#070B10</color>
     <color name="divider">@color/novacraft_border</color>
-    <color name="background_overlay">#16252D</color>
-    <color name="background_status_bar">#081016</color>
-    <color name="background_bottom_bar">#101D24</color>
+    <color name="background_overlay">#121C24</color>
+    <color name="background_status_bar">#05080C</color>
+    <color name="background_bottom_bar">#0C141A</color>
 
-    <color name="primary_text">#F4FAFC</color>
-    <color name="secondary_text">#A2B4BE</color>
+    <color name="primary_text">#F7FCFF</color>
+    <color name="secondary_text">#9BB0BC</color>
 
-    <!-- NovaCraft design tokens -->
-    <color name="novacraft_accent">#27D6B3</color>
-    <color name="novacraft_accent_dark">#159B82</color>
-    <color name="novacraft_accent_soft">#1D574F</color>
-    <color name="novacraft_surface">#13212A</color>
-    <color name="novacraft_surface_elevated">#1A2C35</color>
-    <color name="novacraft_border">#29414B</color>
-    <color name="novacraft_text_muted">#91A6B1</color>
-    <color name="novacraft_ripple">#5527D6B3</color>
-    <color name="novacraft_play_text">#061711</color>
+    <!-- NovaCraft design tokens — premium Minecraft-inspired night theme -->
+    <color name="novacraft_accent">#2EE6C2</color>
+    <color name="novacraft_accent_bright">#7CF5DE</color>
+    <color name="novacraft_accent_dark">#12A88E</color>
+    <color name="novacraft_accent_soft">#1A4F48</color>
+    <color name="novacraft_gold">#F0C14A</color>
+    <color name="novacraft_gold_soft">#3D3420</color>
+    <color name="novacraft_diamond">#4FC3F7</color>
+    <color name="novacraft_surface">#101A22</color>
+    <color name="novacraft_surface_elevated">#16242E</color>
+    <color name="novacraft_surface_pressed">#1E3538</color>
+    <color name="novacraft_border">#2A3F4A</color>
+    <color name="novacraft_border_strong">#3A5562</color>
+    <color name="novacraft_text_muted">#7E96A3</color>
+    <color name="novacraft_ripple">#552EE6C2</color>
+    <color name="novacraft_play_text">#041512</color>
+    <color name="novacraft_glow">#332EE6C2</color>
 </resources>
