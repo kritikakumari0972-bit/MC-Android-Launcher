@@ -1,7 +1,5 @@
 package net.kdt.pojavlaunch.fragments;
 
-import static net.kdt.pojavlaunch.Tools.hasOnlineProfile;
-
 import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
@@ -33,10 +31,7 @@ public class LocalLoginFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        // This is overkill but meh
-        if (!hasOnlineProfile()){
-            Tools.swapFragment(requireActivity(), MainMenuFragment.class, MainMenuFragment.TAG, null);
-        }
+        // Local/offline accounts must be creatable without a Microsoft (premium) account.
         mUsernameEditText = view.findViewById(R.id.login_edit_email);
         view.findViewById(R.id.login_button).setOnClickListener(v -> {
             if(!checkEditText()) {
@@ -53,7 +48,7 @@ public class LocalLoginFragment extends Fragment {
     }
 
 
-    /** @return Whether the mail (and password) text are eligible to make an auth request  */
+    /** @return Whether the username is eligible for a local offline profile */
     private boolean checkEditText(){
 
         String text = mUsernameEditText.getText().toString();
