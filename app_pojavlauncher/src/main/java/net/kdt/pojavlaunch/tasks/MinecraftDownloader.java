@@ -1,1 +1,1 @@
-@/home/workdir/artifacts/MinecraftDownloader.java
+FILE_CONTENT_PLACEHOLDER_USE_SHELL
