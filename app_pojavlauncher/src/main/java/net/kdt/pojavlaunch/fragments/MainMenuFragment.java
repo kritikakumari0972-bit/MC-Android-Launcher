@@ -103,9 +103,9 @@ public class MainMenuFragment extends Fragment {
         mSkinButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SkinStudioFragment.class, SkinStudioFragment.TAG, null));
 
         mOpenDirectoryButton.setOnClickListener((v)-> {
-            if (Tools.isDemoProfile(v.getContext())){
+            if (Tools.isDemoProfile(v.getContext())){ // Say a different message when on demo profile since they might see the hidden demo folder
                 hasNoOnlineProfileDialog(getActivity(), getString(R.string.demo_unsupported), getString(R.string.change_account));
-            } else if (!hasOnlineProfile()) {
+            } else if (!hasOnlineProfile()) { // Otherwise display the generic pop-up to log in
                 hasNoOnlineProfileDialog(requireActivity());
             } else openPath(v.getContext(), getCurrentProfileDirectory(), false);
 
