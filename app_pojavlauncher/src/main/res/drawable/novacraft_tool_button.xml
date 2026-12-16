@@ -3,25 +3,20 @@
     <item android:state_enabled="false">
         <shape android:shape="rectangle">
             <solid android:color="#0A0E14" />
-            <corners android:radius="12dp" />
-            <stroke android:width="1dp" android:color="#1A222C" />
+            <corners android:radius="14dp" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-            <solid android:color="#163A38" />
-            <corners android:radius="12dp" />
-            <stroke android:width="2dp" android:color="@color/novacraft_accent_bright" />
+            <solid android:color="#163530" />
+            <corners android:radius="14dp" />
+            <stroke android:width="1.5dp" android:color="@color/novacraft_accent" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <gradient
-                android:angle="135"
-                android:startColor="#141C26"
-                android:centerColor="#0E151D"
-                android:endColor="#0A1016" />
-            <corners android:radius="12dp" />
+            <solid android:color="@color/novacraft_surface" />
+            <corners android:radius="14dp" />
             <stroke android:width="1dp" android:color="@color/novacraft_border" />
         </shape>
     </item>

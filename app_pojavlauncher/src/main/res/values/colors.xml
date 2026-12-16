@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Compatibility -->
-    <color name="control_button_color">#5534E8C2</color>
-    <color name="control_button_pressed_color">#9934E8C2</color>
-    <color name="minebutton_color">#34E8C2</color>
+    <color name="control_button_color">#5530D9B8</color>
+    <color name="control_button_pressed_color">#9930D9B8</color>
+    <color name="minebutton_color">#30D9B8</color>
 
-    <!-- Core surfaces — deep void, not generic dark grey -->
-    <color name="background_app">#05060A</color>
-    <color name="background_overlay">#0E1218</color>
-    <color name="background_status_bar">#03040A</color>
+    <!-- Clean void surfaces -->
+    <color name="background_app">#080B10</color>
+    <color name="background_overlay">#0E131A</color>
+    <color name="background_status_bar">#06080C</color>
     <color name="background_bottom_bar">#0A0E14</color>
     <color name="divider">@color/novacraft_border</color>
 
-    <color name="primary_text">#F5FAFF</color>
-    <color name="secondary_text">#8FA3B5</color>
+    <color name="primary_text">#F2F7FA</color>
+    <color name="secondary_text">#8B9DAA</color>
 
-    <!-- NovaCraft crystal-void identity -->
-    <color name="novacraft_accent">#34E8C2</color>
-    <color name="novacraft_accent_bright">#7AFFE0</color>
-    <color name="novacraft_accent_dark">#14A892</color>
-    <color name="novacraft_accent_soft">#163F3A</color>
-    <color name="novacraft_gold">#F5C84B</color>
-    <color name="novacraft_gold_soft">#3A3018</color>
-    <color name="novacraft_diamond">#5BC8F5</color>
-    <color name="novacraft_void">#1A0F2E</color>
-    <color name="novacraft_void_soft">#120A1F</color>
-    <color name="novacraft_surface">#0C1219</color>
-    <color name="novacraft_surface_elevated">#121A24</color>
-    <color name="novacraft_surface_pressed">#1A2C32</color>
-    <color name="novacraft_border">#243240</color>
-    <color name="novacraft_border_strong">#3A4F60</color>
-    <color name="novacraft_text_muted">#6E8494</color>
-    <color name="novacraft_ripple">#5534E8C2</color>
-    <color name="novacraft_play_text">#031410</color>
-    <color name="novacraft_glow">#4034E8C2</color>
+    <!-- Clean Craft tokens -->
+    <color name="novacraft_accent">#30D9B8</color>
+    <color name="novacraft_accent_bright">#6EF0D4</color>
+    <color name="novacraft_accent_dark">#1AA890</color>
+    <color name="novacraft_accent_soft">#143832</color>
+    <color name="novacraft_gold">#E8C04A</color>
+    <color name="novacraft_gold_soft">#2E2814</color>
+    <color name="novacraft_diamond">#55B8E8</color>
+    <color name="novacraft_void">#0C1016</color>
+    <color name="novacraft_void_soft">#0A0D12</color>
+    <color name="novacraft_surface">#10161E</color>
+    <color name="novacraft_surface_elevated">#151C26</color>
+    <color name="novacraft_surface_pressed">#1A2A2E</color>
+    <color name="novacraft_border">#1E2A34</color>
+    <color name="novacraft_border_strong">#2C3C48</color>
+    <color name="novacraft_text_muted">#6A7C8A</color>
+    <color name="novacraft_ripple">#4030D9B8</color>
+    <color name="novacraft_play_text">#04120F</color>
+    <color name="novacraft_glow">#3030D9B8</color>
 </resources>

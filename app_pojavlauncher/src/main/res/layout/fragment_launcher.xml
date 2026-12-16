@@ -8,7 +8,6 @@
     android:layout_height="match_parent"
     android:background="@color/background_app">
 
-    <!-- Selectable NovaCraft background texture, kept behind all interactive content. -->
     <View
         android:id="@+id/novacraft_background_texture"
         android:layout_width="match_parent"
@@ -17,33 +16,37 @@
         android:focusable="false"
         android:importantForAccessibility="no" />
 
+    <View
+        android:id="@+id/novacraft_ambient_glow"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:alpha="0.28"
+        android:background="@drawable/novacraft_ambient_glow"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="-40dp"
+        android:layout_marginEnd="-40dp" />
+
     <ScrollView
         android:id="@+id/novacraft_home_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:fillViewport="false"
-        android:paddingStart="18dp"
-        android:paddingTop="15dp"
-        android:paddingEnd="18dp"
-        android:paddingBottom="16dp"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/novacraft_install_label">
+        app:layout_constraintBottom_toTopOf="@id/_background_display_view">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <View
-                android:id="@+id/novacraft_ambient_glow"
-                android:layout_width="190dp"
-                android:layout_height="190dp"
-                android:alpha="0.34"
-                android:background="@drawable/novacraft_ambient_glow"
-                android:importantForAccessibility="no"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
+            <!-- Compact brand -->
             <TextView
                 android:id="@+id/novacraft_brand_eyebrow"
                 android:layout_width="wrap_content"
@@ -52,45 +55,50 @@
                 android:textColor="@color/novacraft_accent"
                 android:textSize="10sp"
                 android:fontFamily="sans-serif-bold"
-                android:letterSpacing="0.12"
+                android:letterSpacing="0.14"
                 android:includeFontPadding="false"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
 
             <TextView
                 android:id="@+id/novacraft_brand_title"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="4dp"
                 android:text="@string/app_name"
                 android:textColor="@color/primary_text"
-                android:textSize="32sp"
+                android:textSize="28sp"
                 android:fontFamily="sans-serif-black"
                 android:letterSpacing="-0.02"
                 android:includeFontPadding="false"
                 app:layout_constraintTop_toBottomOf="@id/novacraft_brand_eyebrow"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
             <TextView
                 android:id="@+id/novacraft_brand_tagline"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:text="@string/novacraft_brand_tagline"
                 android:textColor="@color/secondary_text"
                 android:textSize="13sp"
                 android:includeFontPadding="false"
                 app:layout_constraintTop_toBottomOf="@id/novacraft_brand_title"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
+            <!-- Compact info card -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/novacraft_hero_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:minHeight="166dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/novacraft_hero_card"
-                android:padding="18dp"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="14dp"
                 app:layout_constraintTop_toBottomOf="@id/novacraft_brand_tagline"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
@@ -101,9 +109,9 @@
                     android:layout_height="wrap_content"
                     android:text="N"
                     android:textColor="@color/novacraft_accent"
-                    android:textSize="118sp"
+                    android:textSize="64sp"
                     android:fontFamily="sans-serif-black"
-                    android:alpha="0.09"
+                    android:alpha="0.07"
                     android:includeFontPadding="false"
                     android:importantForAccessibility="no"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -115,14 +123,14 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/novacraft_badge"
                     android:paddingStart="10dp"
-                    android:paddingTop="6dp"
+                    android:paddingTop="4dp"
                     android:paddingEnd="10dp"
-                    android:paddingBottom="6dp"
+                    android:paddingBottom="4dp"
                     android:text="@string/novacraft_hero_badge"
                     android:textColor="@color/novacraft_accent"
                     android:textSize="9sp"
                     android:fontFamily="sans-serif-bold"
-                    android:letterSpacing="0.10"
+                    android:letterSpacing="0.08"
                     android:includeFontPadding="false"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -131,11 +139,11 @@
                     android:id="@+id/novacraft_hero_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginEnd="54dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="36dp"
                     android:text="@string/novacraft_hero_title"
                     android:textColor="@color/primary_text"
-                    android:textSize="20sp"
+                    android:textSize="17sp"
                     android:fontFamily="sans-serif-bold"
                     android:includeFontPadding="false"
                     app:layout_constraintTop_toBottomOf="@id/novacraft_hero_badge"
@@ -144,9 +152,9 @@
 
                 <View
                     android:id="@+id/novacraft_hero_accent"
-                    android:layout_width="32dp"
+                    android:layout_width="28dp"
                     android:layout_height="3dp"
-                    android:layout_marginTop="11dp"
+                    android:layout_marginTop="8dp"
                     android:background="@drawable/novacraft_accent_bar"
                     app:layout_constraintTop_toBottomOf="@id/novacraft_hero_title"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -155,30 +163,30 @@
                     android:id="@+id/novacraft_hero_body"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="38dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="28dp"
                     android:text="@string/novacraft_hero_body"
                     android:textColor="@color/secondary_text"
                     android:textSize="12sp"
-                    android:lineSpacingExtra="2dp"
+                    android:lineSpacingExtra="1dp"
                     android:includeFontPadding="false"
                     app:layout_constraintTop_toBottomOf="@id/novacraft_hero_accent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
-
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- Section: Play essentials -->
             <TextView
                 android:id="@+id/novacraft_quick_tools_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="20dp"
                 android:text="@string/novacraft_quick_tools"
                 android:textColor="@color/novacraft_text_muted"
                 android:textSize="10sp"
                 android:fontFamily="sans-serif-bold"
-                android:letterSpacing="0.14"
+                android:letterSpacing="0.12"
                 android:includeFontPadding="false"
                 app:layout_constraintTop_toBottomOf="@id/novacraft_hero_card"
                 app:layout_constraintStart_toStartOf="parent" />
@@ -190,185 +198,206 @@
                 android:orientation="vertical"
                 app:layout_constraintGuide_percent="0.5" />
 
+            <!-- Row 1: Accounts | Mods -->
             <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/news_button"
+                android:id="@+id/accounts_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:layout_marginTop="11dp"
-                android:drawableStart="@drawable/ic_menu_news"
-                android:text="@string/novacraft_news_button"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/ic_add"
+                android:text="@string/novacraft_accounts_button"
                 app:layout_constraintTop_toBottomOf="@id/novacraft_quick_tools_title"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/social_divider" />
-
-            <View
-                android:id="@+id/social_divider"
-                android:layout_width="1dp"
-                android:layout_height="0dp"
-                android:layout_marginVertical="12dp"
-                android:background="@color/novacraft_border"
-                app:layout_constraintTop_toTopOf="@id/news_button"
-                app:layout_constraintBottom_toBottomOf="@id/news_button"
-                app:layout_constraintStart_toStartOf="@id/novacraft_center_guideline"
-                app:layout_constraintEnd_toEndOf="@id/novacraft_center_guideline" />
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
 
             <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/discord_button"
+                android:id="@+id/mods_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:layout_marginTop="11dp"
-                android:drawableStart="@drawable/ic_discord"
-                android:text="@string/mcl_button_discord"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/ic_add_modded"
+                android:text="@string/novacraft_mod_manager_button"
                 app:layout_constraintTop_toBottomOf="@id/novacraft_quick_tools_title"
-                app:layout_constraintStart_toEndOf="@id/social_divider"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
                 app:layout_constraintEnd_toEndOf="parent" />
 
+            <!-- Row 2: Worlds | Packs -->
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/worlds_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/ic_folder"
+                android:text="@string/novacraft_worlds_title"
+                app:layout_constraintTop_toBottomOf="@id/accounts_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/packs_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/ic_folder"
+                android:text="@string/novacraft_packs_button"
+                app:layout_constraintTop_toBottomOf="@id/mods_button"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Row 3: Controls | Skin -->
             <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/custom_control_button"
                 style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="5dp"
                 android:drawableStart="@drawable/ic_menu_custom_controls"
                 android:text="@string/mcl_option_customcontrol"
-                app:layout_constraintTop_toBottomOf="@id/news_button"
+                app:layout_constraintTop_toBottomOf="@id/worlds_button"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/skin_studio_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/ic_edit_profile"
+                android:text="@string/novacraft_skin_button"
+                app:layout_constraintTop_toBottomOf="@id/packs_button"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
                 app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Row 4: Runtime | Performance -->
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/runtime_manager_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/ic_setting_java_runtime"
+                android:text="@string/novacraft_runtime_button"
+                app:layout_constraintTop_toBottomOf="@id/custom_control_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/performance_optimizer_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/ic_setting_engine"
+                android:text="@string/novacraft_performance_button"
+                app:layout_constraintTop_toBottomOf="@id/skin_studio_button"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Row 5: Backup | Install JAR -->
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/backup_manager_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/ic_folder"
+                android:text="@string/novacraft_backup_button"
+                app:layout_constraintTop_toBottomOf="@id/runtime_manager_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
 
             <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/install_jar_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="5dp"
                 android:drawableStart="@drawable/ic_menu_install_jar"
                 android:text="@string/main_install_jar_file"
-                app:layout_constraintTop_toBottomOf="@id/custom_control_button"
+                app:layout_constraintTop_toBottomOf="@id/performance_optimizer_button"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Row 6: Game folder | Logs -->
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/open_files_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/ic_folder"
+                android:text="@string/mcl_button_open_directory"
+                app:layout_constraintTop_toBottomOf="@id/backup_manager_button"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/share_logs_button" />
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
 
             <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/share_logs_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="0dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="5dp"
                 android:drawableStart="@android:drawable/ic_menu_share"
                 android:text="@string/main_share_logs"
-                app:layout_constraintTop_toBottomOf="@id/custom_control_button"
-                app:layout_constraintStart_toEndOf="@id/social_divider"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/open_files_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="@string/mcl_button_open_directory"
                 app:layout_constraintTop_toBottomOf="@id/install_jar_button"
-                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
                 app:layout_constraintEnd_toEndOf="parent" />
 
+            <!-- Row 7: News | Discord -->
             <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/worlds_button"
+                android:id="@+id/news_button"
                 style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="@string/novacraft_worlds_title"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="5dp"
+                android:drawableStart="@drawable/ic_menu_news"
+                android:text="@string/novacraft_news_button"
                 app:layout_constraintTop_toBottomOf="@id/open_files_button"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintEnd_toStartOf="@id/novacraft_center_guideline" />
 
             <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/accounts_button"
+                android:id="@+id/discord_button"
                 style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_add"
-                android:text="@string/novacraft_accounts_button"
-                app:layout_constraintTop_toBottomOf="@id/worlds_button"
-                app:layout_constraintStart_toStartOf="parent"
+                android:layout_width="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="5dp"
+                android:drawableStart="@drawable/ic_discord"
+                android:text="@string/mcl_button_discord"
+                app:layout_constraintTop_toBottomOf="@id/share_logs_button"
+                app:layout_constraintStart_toEndOf="@id/novacraft_center_guideline"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/mods_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_add_modded"
-                android:text="@string/novacraft_mod_manager_button"
-                app:layout_constraintTop_toBottomOf="@id/accounts_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/packs_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="@string/novacraft_packs_button"
-                app:layout_constraintTop_toBottomOf="@id/mods_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/runtime_manager_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_setting_java_runtime"
-                android:text="@string/novacraft_runtime_button"
-                app:layout_constraintTop_toBottomOf="@id/packs_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/performance_optimizer_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_setting_engine"
-                android:text="@string/novacraft_performance_button"
-                app:layout_constraintTop_toBottomOf="@id/runtime_manager_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/backup_manager_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_folder"
-                android:text="@string/novacraft_backup_button"
-                app:layout_constraintTop_toBottomOf="@id/performance_optimizer_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <com.kdt.mcgui.LauncherMenuButton
-                android:id="@+id/skin_studio_button"
-                style="@style/LauncherMenuButton.Universal"
-                android:layout_width="match_parent"
-                android:layout_marginTop="10dp"
-                android:drawableStart="@drawable/ic_edit_profile"
-                android:text="@string/novacraft_skin_button"
-                app:layout_constraintTop_toBottomOf="@id/backup_manager_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+            <!-- Hidden divider kept for ID compatibility if referenced -->
+            <View
+                android:id="@+id/social_divider"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:visibility="gone"
+                android:background="@color/novacraft_border"
+                app:layout_constraintTop_toTopOf="@id/news_button"
+                app:layout_constraintStart_toStartOf="@id/novacraft_center_guideline"
+                app:layout_constraintEnd_toEndOf="@id/novacraft_center_guideline" />
 
             <TextView
                 android:id="@+id/novacraft_home_footer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginBottom="4dp"
                 android:gravity="center"
-                android:text="MORE NOVACRAFT TOOLS ARE ON THE WAY"
+                android:text="JAVA EDITION ON ANDROID"
                 android:textColor="@color/novacraft_text_muted"
                 android:textSize="9sp"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08"
+                android:letterSpacing="0.12"
                 android:includeFontPadding="false"
-                app:layout_constraintTop_toBottomOf="@id/skin_studio_button"
+                app:layout_constraintTop_toBottomOf="@id/news_button"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
@@ -376,41 +405,39 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 
-    <!-- Decorative backing panel for the fixed installation dock -->
+    <!-- Fixed play dock -->
     <View
         android:id="@+id/_background_display_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="8dp"
         android:background="@drawable/novacraft_bottom_panel"
-        android:translationZ="-1dp"
-        android:importantForAccessibility="no"
         app:layout_constraintTop_toTopOf="@id/novacraft_install_label"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="-12dp" />
 
     <TextView
         android:id="@+id/novacraft_install_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="22dp"
-        android:layout_marginTop="13dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/novacraft_select_installation"
         android:textColor="@color/novacraft_text_muted"
         android:textSize="9sp"
         android:fontFamily="sans-serif-bold"
         android:letterSpacing="0.12"
         android:includeFontPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/novacraft_home_scroll"
+        app:layout_constraintBottom_toTopOf="@id/mc_version_spinner"
         app:layout_constraintStart_toStartOf="parent" />
 
     <com.kdt.mcgui.mcVersionSpinner
         android:id="@+id/mc_version_spinner"
         android:layout_width="0dp"
-        android:layout_height="54dp"
+        android:layout_height="52dp"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/novacraft_version_selector"
         android:textColor="@color/primary_text"
         android:drawableEnd="@drawable/spinner_arrow"
@@ -418,19 +445,18 @@
         app:drawableStartIntegerScaling="true"
         app:drawableStartSize="@dimen/_30sdp"
         app:drawableEndPadding="@dimen/_1sdp"
-        app:layout_constraintTop_toBottomOf="@id/novacraft_install_label"
         app:layout_constraintBottom_toTopOf="@id/play_button"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/edit_profile_button" />
 
     <ImageButton
         android:id="@+id/edit_profile_button"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:layout_marginEnd="15dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/novacraft_icon_button"
         android:contentDescription="@string/novacraft_edit_profile"
-        android:padding="13dp"
+        android:padding="12dp"
         android:scaleType="centerInside"
         android:src="@drawable/ic_edit_profile"
         app:layout_constraintTop_toTopOf="@id/mc_version_spinner"
@@ -440,14 +466,12 @@
     <com.kdt.mcgui.MineButton
         android:id="@+id/play_button"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginEnd="18dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="17dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="14dp"
         android:textAllCaps="true"
         android:text="@string/main_play"
-        app:layout_constraintTop_toBottomOf="@id/mc_version_spinner"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
