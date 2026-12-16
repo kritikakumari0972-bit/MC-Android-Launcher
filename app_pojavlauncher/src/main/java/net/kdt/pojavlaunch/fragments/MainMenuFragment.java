@@ -8,6 +8,7 @@ import static net.kdt.pojavlaunch.Tools.openPath;
 import static net.kdt.pojavlaunch.Tools.runOnUiThread;
 import static net.kdt.pojavlaunch.Tools.shareLog;
 
+import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.app.Dialog;
@@ -49,7 +50,7 @@ public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
     private mcVersionSpinner mVersionSpinner;
-    private ObjectAnimator mAmbientAnimator;
+    private AnimatorSet mAmbientAnimator;
 
     public MainMenuFragment(){
         super(R.layout.fragment_launcher);
@@ -214,14 +215,27 @@ public class MainMenuFragment extends Fragment {
                 mAmbientAnimator.cancel();
                 mAmbientAnimator = null;
             }
+            if (ambientGlow != null) {
+                ambientGlow.setAlpha(0.28f);
+                ambientGlow.setScaleX(1f);
+                ambientGlow.setScaleY(1f);
+            }
             return;
         }
 
         if (mAmbientAnimator == null) {
-            mAmbientAnimator = ObjectAnimator.ofFloat(ambientGlow, View.ALPHA, 0.16f, 0.38f);
-            mAmbientAnimator.setDuration(5600L);
-            mAmbientAnimator.setRepeatCount(ValueAnimator.INFINITE);
-            mAmbientAnimator.setRepeatMode(ValueAnimator.REVERSE);
+            ObjectAnimator alpha = ObjectAnimator.ofFloat(ambientGlow, View.ALPHA, 0.22f, 0.72f);
+            ObjectAnimator scaleX = ObjectAnimator.ofFloat(ambientGlow, View.SCALE_X, 1.0f, 1.18f);
+            ObjectAnimator scaleY = ObjectAnimator.ofFloat(ambientGlow, View.SCALE_Y, 1.0f, 1.18f);
+            alpha.setRepeatCount(ValueAnimator.INFINITE);
+            alpha.setRepeatMode(ValueAnimator.REVERSE);
+            scaleX.setRepeatCount(ValueAnimator.INFINITE);
+            scaleX.setRepeatMode(ValueAnimator.REVERSE);
+            scaleY.setRepeatCount(ValueAnimator.INFINITE);
+            scaleY.setRepeatMode(ValueAnimator.REVERSE);
+            mAmbientAnimator = new AnimatorSet();
+            mAmbientAnimator.playTogether(alpha, scaleX, scaleY);
+            mAmbientAnimator.setDuration(4200L);
             mAmbientAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
         }
 
